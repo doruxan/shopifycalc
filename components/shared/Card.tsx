@@ -6,11 +6,12 @@ export interface CardProps {
   description?: string
   footer?: ReactNode
   className?: string
+  id?: string
 }
 
-export function Card({ children, title, description, footer, className = '' }: CardProps) {
+export function Card({ children, title, description, footer, className = '', id }: CardProps) {
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg overflow-hidden ${className}`}>
+    <div id={id} className={`bg-white border border-gray-200 rounded-lg overflow-hidden ${className}`}>
       {(title || description) && (
         <div className="px-6 py-4 border-b border-gray-200">
           {title && <h3 className="text-lg font-semibold text-gray-900">{title}</h3>}
